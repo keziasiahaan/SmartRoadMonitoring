@@ -1071,78 +1071,161 @@ function Notifications() {
 }
 
 // ─── Profile ──────────────────────────────────────────────────────────────────
+// ─── Profile ──────────────────────────────────────────────────────────────────
 
 function Profile() {
   return (
     <div className="p-6 overflow-y-auto h-full max-w-2xl mx-auto space-y-5">
-      {/* Header card */}
-      <div className="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
-        <div className="h-24 relative" style={{ background: "linear-gradient(135deg, #203646, #1F6F78)" }}>
-          <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 70% 50%, #F28C28, transparent 60%)" }} />
-        </div>
-        <div className="px-6 pb-6">
-          <div className="flex items-end gap-4 -mt-8 mb-4">
-            <div className="w-16 h-16 rounded-2xl bg-[#1F6F78] flex items-center justify-center text-white text-xl font-extrabold border-4 border-white shadow-md">
-              DK
-            </div>
-            <div className="pb-1">
-              <h2 className="text-lg font-extrabold text-[#203646]">Dewi Kusuma</h2>
-              <p className="text-sm text-muted-foreground">Administrator · Bogor Regency</p>
-            </div>
-            <button className="ml-auto flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F0F3F7] text-sm font-semibold text-[#203646] hover:bg-[#E8EDF2] transition-colors">
-              <Edit3 size={14} /> Edit
-            </button>
-          </div>
-          <div className="grid grid-cols-3 gap-4 py-4 border-t border-border">
-            {[
-              { label: "Total Laporan", value: "0" },
-              { label: "Bergabung", value: "Nov 2023" },
-              { label: "Terverifikasi", value: "✓" },
-            ].map(s => (
-              <div key={s.label} className="text-center">
-                <div className="text-lg font-extrabold text-[#203646]">{s.value}</div>
-                <div className="text-xs text-muted-foreground">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      {/* Info */}
-      <div className="bg-white rounded-2xl border border-border shadow-sm p-5 space-y-4">
-        <h3 className="font-bold text-[#203646]">Informasi Akun</h3>
-        {[
-          { label: "Email", value: "dewi.k@dpu.bogorkab.go.id", icon: Mail },
-          { label: "Telepon", value: "+62 812-3456-7890", icon: Phone },
-          { label: "Instansi", value: "Dinas Pekerjaan Umum Kabupaten Bogor", icon: Globe },
-          { label: "Peran", value: "Administrator", icon: Shield },
-        ].map(item => (
-          <div key={item.label} className="flex items-center gap-4">
-            <div className="w-9 h-9 rounded-xl bg-[#F0F3F7] flex items-center justify-center">
-              <item.icon size={15} className="text-muted-foreground" />
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground">{item.label}</p>
-              <p className="text-sm font-medium text-[#203646]">{item.value}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+      {/* Profile */}
+      <div className="bg-white rounded-2xl border border-border shadow-sm p-6">
 
-      {/* Security */}
-      <div className="bg-white rounded-2xl border border-border shadow-sm p-5">
-        <h3 className="font-bold text-[#203646] mb-4">Keamanan</h3>
-        <button className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[#F0F3F7] transition-colors text-left">
-          <div className="w-8 h-8 rounded-lg bg-[#1F6F78]/10 flex items-center justify-center">
-            <Lock size={14} className="text-[#1F6F78]" />
+        <div className="flex items-center gap-5">
+
+          <div className="w-20 h-20 rounded-2xl bg-[#1F6F78] flex items-center justify-center text-white text-2xl font-bold shadow-md">
+            DK
           </div>
+
           <div className="flex-1">
-            <p className="text-sm font-semibold text-[#203646]">Ubah Password</p>
-            <p className="text-xs text-muted-foreground">Terakhir diubah 30 hari lalu</p>
+            <h2 className="text-2xl font-bold text-[#203646]">
+              Dewi Kusuma
+            </h2>
+
+            <p className="text-sm text-muted-foreground mt-1">
+              Administrator · Bogor Regency
+            </p>
+
+            <div className="mt-3">
+              <span className="px-3 py-1 rounded-full bg-[#EAF7F6] text-[#1F6F78] text-xs font-semibold">
+                ✓ Verified Administrator
+              </span>
+            </div>
           </div>
-          <ChevronRight size={16} className="text-muted-foreground" />
-        </button>
+
+          <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F0F3F7] text-sm font-semibold text-[#203646] hover:bg-[#E8EDF2] transition-colors">
+            <Edit3 size={15} />
+            Edit
+          </button>
+
+        </div>
+
+        <div className="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-border">
+
+          {[
+            { label: "Total Laporan", value: "0" },
+            { label: "Bergabung", value: "Nov 2023" },
+            { label: "Terverifikasi", value: "✓" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="bg-[#F8FAFC] rounded-xl p-4 text-center"
+            >
+              <div className="text-2xl font-bold text-[#203646]">
+                {item.value}
+              </div>
+
+              <div className="text-sm text-muted-foreground mt-1">
+                {item.label}
+              </div>
+            </div>
+          ))}
+
+        </div>
+
       </div>
+
+      {/* Informasi Akun */}
+      <div className="bg-white rounded-2xl border border-border shadow-sm p-6">
+
+        <h3 className="font-bold text-lg text-[#203646] mb-5">
+          Informasi Akun
+        </h3>
+
+        <div className="space-y-5">
+
+          {[
+            {
+              label: "Email",
+              value: "dewi.k@dpu.bogorkab.go.id",
+              icon: Mail,
+            },
+            {
+              label: "Telepon",
+              value: "+62 812-3456-7890",
+              icon: Phone,
+            },
+            {
+              label: "Instansi",
+              value: "Dinas Pekerjaan Umum Kabupaten Bogor",
+              icon: Globe,
+            },
+            {
+              label: "Peran",
+              value: "Administrator",
+              icon: Shield,
+            },
+          ].map((item) => (
+            <div key={item.label} className="flex items-center gap-4">
+
+              <div className="w-11 h-11 rounded-xl bg-[#F0F3F7] flex items-center justify-center">
+                <item.icon
+                  size={18}
+                  className="text-[#1F6F78]"
+                />
+              </div>
+
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  {item.label}
+                </p>
+
+                <p className="text-sm font-semibold text-[#203646]">
+                  {item.value}
+                </p>
+              </div>
+
+            </div>
+          ))}
+
+        </div>
+
+      </div>
+
+      {/* Keamanan */}
+      <div className="bg-white rounded-2xl border border-border shadow-sm p-6">
+
+        <h3 className="font-bold text-lg text-[#203646] mb-5">
+          Keamanan
+        </h3>
+
+        <button className="w-full flex items-center gap-4 p-4 rounded-xl hover:bg-[#F8FAFC] transition-colors text-left">
+
+          <div className="w-11 h-11 rounded-xl bg-[#EAF7F6] flex items-center justify-center">
+            <Lock
+              size={18}
+              className="text-[#1F6F78]"
+            />
+          </div>
+
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-[#203646]">
+              Ubah Password
+            </p>
+
+            <p className="text-xs text-muted-foreground">
+              Terakhir diubah 30 hari lalu
+            </p>
+          </div>
+
+          <ChevronRight
+            size={18}
+            className="text-muted-foreground"
+          />
+
+        </button>
+
+      </div>
+
     </div>
   );
 }
